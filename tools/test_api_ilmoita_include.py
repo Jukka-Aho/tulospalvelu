@@ -45,6 +45,9 @@ def test_headers():
 
     assert "void ApiIlmoitaTapahtuma(int kilpno, int piste, int aikaSec);" in hk_saike
     assert "void ApiIlmoitaTapahtuma(int kilpno, int osuus, int piste, int aikaSec);" in vi_saike
+    assert "void ApiPaivitaOsanottajaNakyma(void);" in vi_saike
+    assert "void ApiPaivitaOsanottajaNakyma(void)" in vi_cpp
+    assert "FormJoukkueet" in vi_cpp
     assert "ApiIlmoitaTapahtuma(kilpno, osuus, piste, aikaSec)" in vi
     assert "ApiIlmoitaTapahtuma(kilpno, piste, aikaSec)" in hk
     assert "ekaMaaliRatkaisee" in read(os.path.join(ROOT, "TPsource", "V52", "Juk", "VDef.h"))

@@ -4,6 +4,7 @@ Muutoshistoria pääkehityshaaraan (main) tehdyistä committeista, uusin ensin.
 
 | Pvm | # | Muutos |
 |---|---|---|
+| 2026-12-10 | — | ViestiWin ilink32: `ApiPaivitaOsanottajaNakyma` (Hae nyt → joukkuetaulukko), puuttui ViestiWin `ApiSaike.cpp`:stä |
 | 2026-12-10 | — | Pirilä main yhdistetty JAHOnline-overlayhin: rinnakkaisosuudet (#56), ViestiWin bcc32 E2227 (ApiIlmoitaTapahtuma 4 vs 3 arg). Käännösavain `JAHONLINE_API` (oletus päällä GUI-projekteissa) |
 | 2026-11-20 | #88 | emiTag-aseman koodi asetetaan automaattisesti käynnistyksessä (cfg SETECUCODE, SETECUCODEy) ja samalla asemalle asetetaan tietokoneen kellonaika; tulos pääikkunan viestikentässä |
 | 2026-11-03 | #56 | Rinnakkaisosuudet: ekaMaaliRatkaisee / lahtoEdEkaMaalista (VDef.h, VRinnakkaisOsuus) |

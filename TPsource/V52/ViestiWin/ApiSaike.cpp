@@ -9,6 +9,7 @@
 #include "ApiJson.h"
 #include "ApiYhteydet.h"
 #include "VDeclare.h"
+#include "UnitJoukkueet.h"
 
 #pragma package(smart_init)
 
@@ -1002,6 +1003,22 @@ void __fastcall TApiSaike::Kasittele(void)
 		else
 			Paivita(L"Haku epäonnistui (" + IntToStr(n) + L")", true);
 	}
+}
+
+void ApiPaivitaOsanottajaNakyma(void)
+{
+	if (!FormJoukkueet || !FormJoukkueet->Visible || !FormJoukkueet->OoGrid)
+		return;
+	TStringGrid *g = FormJoukkueet->OoGrid;
+	int rr = g->Row;
+	int cc = g->Col;
+	FormJoukkueet->naytaTiedot();
+	if (rr >= g->RowCount)
+		rr = g->RowCount - 1;
+	if (rr > 0)
+		g->Row = rr;
+	if (cc > 0 && cc < g->ColCount)
+		g->Col = cc;
 }
 
 void __fastcall TApiSaike::Execute(void)

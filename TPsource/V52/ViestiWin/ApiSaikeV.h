@@ -32,6 +32,7 @@ UnicodeString ApiRakennaKilpailijatJson(void);
 int ApiSovellaKilpailijatJson(const UnicodeString& json, bool korvaaKentat = false);
 
 void ApiIlmoitaLasna(int kilpno);
+void ApiPaivitaOsanottajaNakyma(void);
 void ApiIlmoitaTapahtuma(int kilpno, int osuus, int piste, int aikaSec);
 int ApiLahetaTapahtumatNyt(void);
 
