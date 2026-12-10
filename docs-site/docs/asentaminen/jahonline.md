@@ -10,6 +10,17 @@ Suunnistuksessa osanottajat elävät Pirilässä (IRMA / CSV / käsin). JAHOnlin
 näyttää ne synkan jälkeen. Emit-luenta merkitsee lähtijän läsnäolevaksi ja
 lähettää tiedon heti nettiin.
 
+## Käännösavain `JAHONLINE_API`
+
+Sama lähdekoodi kääntyy kahdella tavalla. **Ei erillistä DLL:ää.**
+
+| Käännös | Miten | Tulos |
+|---|---|---|
+| JAHOnline mukana (oletus) | `JAHONLINE_API` on `ViestiWin.cbproj` / `HkKisaWin.cbproj` Win32-`BCC_Defines`-listassa | valikko, synkka, 4-arg `ApiIlmoitaTapahtuma` (viesti: kilpno, osuus, piste, aikaSec) |
+| Pelkkä Pirilä | poista `JAHONLINE_API` noista `BCC_Defines`-riveistä ja käännä uudelleen | wrapperit ja `api_ilmoita_*`-kutsut ovat tyhjiä; rinnakkaisosuudet (#56) säilyvät |
+
+ViestiWin ei saa sisällyttää `cbHk/ApiSaike.h`:ta (3 arg). Viestin säie on `ApiSaikeV.h` (4 arg). Sama tiedostonimi `ApiSaike.h` + sama include-guard aiheutti bcc32 E2227:n.
+
 ## Käyttöönotto
 
 1. Asenna HkKisaWin / ViestiWin tavalliseen tapaan ([asennuksen vaiheet](asennuksen_vaiheet.md)).

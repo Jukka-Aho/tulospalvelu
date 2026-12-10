@@ -4,6 +4,10 @@ Muutoshistoria pääkehityshaaraan (main) tehdyistä committeista, uusin ensin.
 
 | Pvm | # | Muutos |
 |---|---|---|
+| 2026-12-10 | — | Pirilä main yhdistetty JAHOnline-overlayhin: rinnakkaisosuudet (#56), ViestiWin bcc32 E2227 (ApiIlmoitaTapahtuma 4 vs 3 arg). Käännösavain `JAHONLINE_API` (oletus päällä GUI-projekteissa) |
+| 2026-11-20 | #88 | emiTag-aseman koodi asetetaan automaattisesti käynnistyksessä (cfg SETECUCODE, SETECUCODEy) ja samalla asemalle asetetaan tietokoneen kellonaika; tulos pääikkunan viestikentässä |
+| 2026-11-03 | #56 | Rinnakkaisosuudet: ekaMaaliRatkaisee / lahtoEdEkaMaalista (VDef.h, VRinnakkaisOsuus) |
+| 2026-10-02 | #82 | Osanottajat: valinnaiset Ennätys- ja Tavoite-sarakkeet (Kentät-valikko), vaihekohtaiset, oletuksena piilossa; muokattavissa F9-tilassa; lajittelu ennätyksen tai tavoitteen mukaan (puuttuvat viimeisiksi) |
 | 2026-10-24 | — | JAHOnline iltarastit: rastin voi merkitä sammuneeksi (patteri vähissä), jolloin sitä ei vaadita leimoissa |
 | 2026-10-24 | — | JAHOnline iltarastit: radan tallennus tallentaa hyväksytyn ajan; rastikoodit allekkain riveittäin |
 | 2026-10-24 | — | JAHOnline iltarastit: tuloksissa ei näytetä kilpailunumeroita |

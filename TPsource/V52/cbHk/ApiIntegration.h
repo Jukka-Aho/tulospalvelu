@@ -22,9 +22,10 @@
 #include <Classes.hpp>
 #include "ApiYhteydet.h"
 
-// TApiSaike is defined in program-specific ApiSaike.h (cbHk vs ViestiWin).
-// Do not include it here: bcc32 looks in this header's directory first, so
-// ViestiWin would get the 3-arg HK ApiIlmoitaTapahtuma and fail E2227.
+// TApiSaike is defined in program-specific headers (cbHk/ApiSaike.h vs
+// ViestiWin/ApiSaikeV.h). Do not include either here: bcc32 looks in this
+// header's directory first, so ViestiWin would get the 3-arg HK
+// ApiIlmoitaTapahtuma and fail E2227. Viesti uses ApiSaikeV.h.
 class TApiSaike;
 
 //---------------------------------------------------------------------------

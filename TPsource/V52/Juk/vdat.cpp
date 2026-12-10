@@ -108,6 +108,10 @@ void kilptietue::unpack(char *buf)
 		memmove(ostiet+os, buf + kilpparam.kilprecsize0 +
 			os * (kilpparam.osrecsize0 + (kilpparam.valuku+1) * kilpparam.vatpsize),
 			kilpparam.osrecsize0 + (kilpparam.valuku+1) * kilpparam.vatpsize);
+		// Vanhat CSV-tuonnit tallensivat tyhjän etunimen erottimen "|" nimen loppuun
+		size_t l = strlen(ostiet[os].nimi);
+		if (l > 0 && ostiet[os].nimi[l-1] == '|')
+			ostiet[os].nimi[l-1] = 0;
 		}
 }
 
@@ -608,7 +612,11 @@ void tallenna(kilptietue *ekilp, int d, int comtarfl, int kielto,
 			for (va = 0; va <= kilpparam.maxvaluku; va++) {
 				if (va == 0 || erot.os[os].tulosvaik || erot.os[os].aika[va]) {
 					if (os == Sarjat[kilp.sarja].aosuus[Sarjat[kilp.sarja].yosuus[os]]+1
-						|| (va == 0 && edyos != Sarjat[kilp.sarja].yosuus[os]))
+						|| (va == 0 && edyos != Sarjat[kilp.sarja].yosuus[os])
+						// Rinnakkaisosuudella (nosuus>1) jokainen paikka (esim. 3A/3B/3C)
+						// paivittaa jalku[]-jarjestyslistan omalla valiajallaan (va>0),
+						// ei vain rinnakkaisosuuden ensimmainen paikka.
+						|| (va > 0 && Sarjat[kilp.sarja].nosuus[Sarjat[kilp.sarja].yosuus[os]] > 1))
 						remjarjarr(&kilp,d, Sarjat[kilp.sarja].yosuus[os],va,0);
 					edyos = Sarjat[kilp.sarja].yosuus[os];
 					}
@@ -747,7 +755,11 @@ void tallenna(kilptietue *ekilp, int d, int comtarfl, int kielto,
 				for (va = 0; va <= kilpparam.maxvaluku; va++) {
 					if (va == 0 || erot.os[os].tulosvaik || erot.os[os].aika[va]) {
 						if (os == Sarjat[kilp.sarja].aosuus[Sarjat[kilp.sarja].yosuus[os]]+1
-							|| (va == 0 && edyos != Sarjat[kilp.sarja].yosuus[os]))
+							|| (va == 0 && edyos != Sarjat[kilp.sarja].yosuus[os])
+							// Rinnakkaisosuudella (nosuus>1) jokainen paikka (esim. 3A/3B/3C)
+							// paivittaa jalku[]-jarjestyslistan omalla valiajallaan (va>0),
+							// ei vain rinnakkaisosuuden ensimmainen paikka.
+							|| (va > 0 && Sarjat[kilp.sarja].nosuus[Sarjat[kilp.sarja].yosuus[os]] > 1))
 							addjarjarr(&kilp,d, Sarjat[kilp.sarja].yosuus[os],va,0);
 						edyos = Sarjat[kilp.sarja].yosuus[os];
 						}
@@ -806,6 +818,7 @@ void tallenna(kilptietue *ekilp, int d, int comtarfl, int kielto,
 #endif
 					}
 				}  // comfl
+#ifdef JAHONLINE_API
 			// Same change moment as tiedonsiirto: queue JAHOnline (no comfl needed).
 			api_ilmoita_kilpailija(kilp.kilpno);
 			for (os = 0; os < Sarjat[kilp.sarja].osuusluku; os++) {
@@ -817,6 +830,7 @@ void tallenna(kilptietue *ekilp, int d, int comtarfl, int kielto,
 						}
 					}
 				}
+#endif
 		  sjfl[kilp.sarja] = TRUE;
 		  lukumaarat();
 		  paivita_aikanaytto();

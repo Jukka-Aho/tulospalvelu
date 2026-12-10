@@ -734,7 +734,9 @@ void kilptietue::addtall(INT *dataf, INT kielto)
 				}
 			}
 		}
+#ifdef JAHONLINE_API
 	api_ilmoita_kilpailija(id());
+#endif
 //	LeaveCriticalSection(&tall_CriticalSection);
 	lukumaarat();
 	}
@@ -1310,6 +1312,7 @@ void kilptietue::tallenna(INT d, INT comtarfl, INT kielto, INT pakota_lah, kilpt
 				}
 			}
 
+#ifdef JAHONLINE_API
 		// Same change moment as tiedonsiirto: queue JAHOnline (no comfl needed).
 		// Start time is included in the kilpailija synkkaa payload.
 		api_ilmoita_kilpailija(id());
@@ -1320,6 +1323,7 @@ void kilptietue::tallenna(INT d, INT comtarfl, INT kielto, INT pakota_lah, kilpt
 					api_ilmoita_tapahtuma(id(), p, (int)tm);
 				}
 			}
+#endif
 
 			// Kertoo, että sarjaan on tullut muutoksia
 

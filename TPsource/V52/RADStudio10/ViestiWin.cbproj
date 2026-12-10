@@ -191,7 +191,7 @@
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <BRCC_Defines>MAXSARJALUKU=100;MAXOSUUSLUKU=5;VAIKALUKU=4;BIT32;EMIT;HAJONTA=6;MAALI;NREGNLY=0;KONETUNN;WIN32;_DEBUG;$(BRCC_Defines)</BRCC_Defines>
         <TASM_Defines>MAXSARJALUKU=100 MAXOSUUSLUKU=5 VAIKALUKU=4 BIT32 EMIT HAJONTA=6 MAALI NREGNLY=0 KONETUNN WIN32 _DEBUG;$(TASM_Defines)</TASM_Defines>
-        <BCC_Defines>MAALI;KONETUNN;JUKOLA;ISODATA;$(BCC_Defines)</BCC_Defines>
+        <BCC_Defines>MAALI;KONETUNN;JUKOLA;ISODATA;JAHONLINE_API;$(BCC_Defines)</BCC_Defines>
         <Defines>MAX_LAHPORTTI=64;HAJONTA=8;TCPSIIRTO;VAMAALI;EMIT;BIT32;WIN32;JUKOHJ;AMPU;PROFILOI;TCPLUKIJA;PARTIO;ALGETAULU;GAZ;EMITAG;$(Defines)</Defines>
         <ILINK_LibraryPath>$(BDSLIB)\$(PLATFORM)$(CC_SUFFIX)\release\psdk;$(ILINK_LibraryPath)</ILINK_LibraryPath>
         <VerInfo_MinorVer>0</VerInfo_MinorVer>
@@ -207,7 +207,7 @@
     <PropertyGroup Condition="'$(Base_Win64)'!=''">
         <BRCC_Defines>MAXSARJALUKU=100;MAXOSUUSLUKU=5;VAIKALUKU=4;BIT32;EMIT;HAJONTA=6;MAALI;NREGNLY=0;KONETUNN;WIN32;_DEBUG;$(BRCC_Defines)</BRCC_Defines>
         <TASM_Defines>MAXSARJALUKU=100 MAXOSUUSLUKU=5 VAIKALUKU=4 BIT32 EMIT HAJONTA=6 MAALI NREGNLY=0 KONETUNN WIN32 _DEBUG;$(TASM_Defines)</TASM_Defines>
-        <BCC_Defines>MAALI;KONETUNN;JUKOLA;ISODATA;$(BCC_Defines)</BCC_Defines>
+        <BCC_Defines>MAALI;KONETUNN;JUKOLA;ISODATA;JAHONLINE_API;$(BCC_Defines)</BCC_Defines>
         <Defines>MAXSARJALUKU=250;VAIKALUKU=12;MAXOSUUSLUKU=30;MAX_LAHPORTTI=64;HAJONTA=8;TCPSIIRTO;VAMAALI;EMIT;BIT32;WIN32;JUKOHJ;AMPU;PROFILOI;TCPLUKIJA;PARTIO;ALGETAULU;GAZ;$(Defines)</Defines>
         <UWP_CppLogo44>$(BDS)\bin\Artwork\Windows\UWP\cppreg_UwpDefault_44.png</UWP_CppLogo44>
         <UWP_CppLogo150>$(BDS)\bin\Artwork\Windows\UWP\cppreg_UwpDefault_150.png</UWP_CppLogo150>
@@ -597,6 +597,12 @@
         <CppCompile Include="..\Juk\VIx.cpp">
             <BuildOrder>48</BuildOrder>
         </CppCompile>
+        <CppCompile Include="..\Juk\VRinnakkaisOsuus.cpp">
+            <BuildOrder>31</BuildOrder>
+        </CppCompile>
+        <None Include="..\Juk\VRinnakkaisOsuus.h">
+            <BuildOrder>31</BuildOrder>
+        </None>
         <CppCompile Include="..\Juk\vkilp.cpp">
             <BuildOrder>32</BuildOrder>
         </CppCompile>
@@ -847,7 +853,7 @@
             <BuildOrder>211</BuildOrder>
         </CppCompile>
         <CppCompile Include="..\ViestiWin\ApiSaike.cpp">
-            <DependentOn>..\ViestiWin\ApiSaike.h</DependentOn>
+            <DependentOn>..\ViestiWin\ApiSaikeV.h</DependentOn>
             <BuildOrder>212</BuildOrder>
         </CppCompile>
         <CppCompile Include="..\cbHk\ApiIntegration.cpp">

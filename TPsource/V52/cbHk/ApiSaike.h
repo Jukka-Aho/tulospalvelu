@@ -1,5 +1,5 @@
-#ifndef ApiSaikeH
-#define ApiSaikeH
+#ifndef ApiSaikeHkH
+#define ApiSaikeHkH
 
 #include <Classes.hpp>
 #include "ApiYhteydet.h"

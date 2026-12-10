@@ -177,7 +177,7 @@
         <UWP_CppLogo150>$(BDS)\bin\Artwork\Windows\UWP\cppreg_UwpDefault_150.png</UWP_CppLogo150>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
-        <BCC_Defines>BIT32;WIN32;EMIT;MAALI;KONETUNN;TCPSIIRTO;TCPLUKIJA;SEURAVAL;LAJUNEN;AUTOVA;$(BCC_Defines)</BCC_Defines>
+        <BCC_Defines>BIT32;WIN32;EMIT;MAALI;KONETUNN;TCPSIIRTO;TCPLUKIJA;SEURAVAL;LAJUNEN;AUTOVA;JAHONLINE_API;$(BCC_Defines)</BCC_Defines>
         <Defines>_BORLAND_;JOUKKUETUL;MERI5;DBGFILE;MILLISEKAJAT;STRICT;EMITHTTP;EMITFILE;$(Defines)</Defines>
         <ILINK_LibraryPath>$(BDSLIB)\$(PLATFORM)$(CC_SUFFIX)\release\psdk;$(ILINK_LibraryPath)</ILINK_LibraryPath>
         <PackageImports>vcldbx;frx16;TeeDB;Rave100VCL;vclib;Tee;inetdbbde;ibxpress;vclimg;intrawebdb_120_160;frxDB16;fs16;vclactnband;FMXTee;TeeUI;vcldsnap;bindcompvcl;vcldb;vclie;vcltouch;Intraweb_120_160;bcbsmp;websnap;vclribbon;VclSmp;frxe16;fsDB16;vcl;CloudService;CodeSiteExpressPkg;FmxTeeUI;dsnapcon;vclx;webdsnap;bdertl;adortl;bcbie;$(PackageImports)</PackageImports>
@@ -191,7 +191,7 @@
     <PropertyGroup Condition="'$(Base_Win64)'!=''">
         <PackageImports>vcldbx;frx16;TeeDB;Rave100VCL;vclib;Tee;inetdbbde;ibxpress;vclimg;intrawebdb_120_160;frxDB16;fs16;vclactnband;FMXTee;TeeUI;vcldsnap;bindcompvcl;vcldb;vclie;vcltouch;Intraweb_120_160;bcbsmp;websnap;vclribbon;VclSmp;frxe16;fsDB16;vcl;CloudService;CodeSiteExpressPkg;FmxTeeUI;dsnapcon;vclx;webdsnap;bdertl;adortl;bcbie;$(PackageImports)</PackageImports>
         <Defines>_BORLAND_;JOUKKUETUL;MERI5;DBGFILE;MILLISEKAJAT;VERSIONO=510;$(Defines)</Defines>
-        <BCC_Defines>BIT32;WIN32;EMIT;MAALI;KONETUNN;TCPSIIRTO;TCPLUKIJA;SEURAVAL;LAJUNEN;AUTOVA;$(BCC_Defines)</BCC_Defines>
+        <BCC_Defines>BIT32;WIN32;EMIT;MAALI;KONETUNN;TCPSIIRTO;TCPLUKIJA;SEURAVAL;LAJUNEN;AUTOVA;JAHONLINE_API;$(BCC_Defines)</BCC_Defines>
         <UWP_CppLogo44>$(BDS)\bin\Artwork\Windows\UWP\cppreg_UwpDefault_44.png</UWP_CppLogo44>
         <UWP_CppLogo150>$(BDS)\bin\Artwork\Windows\UWP\cppreg_UwpDefault_150.png</UWP_CppLogo150>
     </PropertyGroup>
@@ -1023,6 +1023,10 @@
         </CppCompile>
         <CppCompile Include="..\Hk\HkIx.cpp">
             <BuildOrder>36</BuildOrder>
+        </CppCompile>
+        <CppCompile Include="..\Hk\HkEnnTav.cpp">
+            <DependentOn>..\Hk\HkEnnTav.h</DependentOn>
+            <BuildOrder>149</BuildOrder>
         </CppCompile>
         <CppCompile Include="..\Hk\HkMuotoilu.cpp">
             <DependentOn>..\Hk\HkMuotoilu.h</DependentOn>
