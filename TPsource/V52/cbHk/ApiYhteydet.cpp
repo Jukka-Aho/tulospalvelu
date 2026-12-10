@@ -590,12 +590,12 @@ void __fastcall TFormApiYhteydet::NaytaYhteysTila(void)
 	NaytaLuoNappi();
 }
 
-// Luo uusi -painike n\xe4kyy, kun JAHOnline on vastannut API-avaimella
-// (Hae kilpailut tai Yhdist\xe4 onnistui), my\xf6s jos k\xe4ytt\xe4j\xe4ll\xe4 ei viel\xe4 ole kisoja.
+// Create-competition is always on the Yhteys tab. LuoKilpailu() still
+// requires an API key and an open local competition.
 void __fastcall TFormApiYhteydet::NaytaLuoNappi(void)
 {
 	if (BtnLuoKilpailu)
-		BtnLuoKilpailu->Visible = yhteysOk;
+		BtnLuoKilpailu->Visible = true;
 }
 
 void __fastcall TFormApiYhteydet::NaytaLuonne(void)
@@ -1059,7 +1059,7 @@ void __fastcall TFormApiYhteydet::BtnOhjeClick(TObject *Sender)
 		L"ViestiWin: sama protokolla + kenttä osuus (1-pohjainen).\n"
 		L"Emit-luenta merkitsee lähtijän läsnäolevaksi ja synkkaa heti.\n"
 		L"Yhdist\xe4 k\xe4ynnist\xe4\xe4 taustasynkan, kun kilpailu on auki. Yhdistetyt kisat muistetaan.\n"
-		L"Luo uusi JAHOnline-kisa (n\xe4kyy, kun yhteys on luotu) luo netin kisan avatusta kilpailusta.\n"
+		L"Luo uusi JAHOnline-kisa luo netin kisan avatusta kilpailusta.\n"
 		L"Kisan luonne tulee Piril\xe4n kilpailulajista ja m\xe4\xe4r\xe4\xe4 netin valikot.\n"
 		L"L\xe4hiverkko (laheta) toimii aina, kun se on m\xe4\xe4ritetty. Synkka ei katkaise sit\xe4.\n"
 		L"Yksi kone voi olla ainoa, joka puhuu nettiin. Muut koneet ovat samassa l\xe4hiverkossa.\n"

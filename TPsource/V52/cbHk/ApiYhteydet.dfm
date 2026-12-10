@@ -131,7 +131,6 @@ object FormApiYhteydet: TFormApiYhteydet
         Height = 25
         Caption = 'Luo uusi JAHOnline-kisa'
         TabOrder = 10
-        Visible = False
         OnClick = BtnLuoKilpailuClick
       end
       object LabelLuonne: TLabel

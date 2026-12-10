@@ -24,8 +24,7 @@ JAHOnline API (synkka) -ikkunassa:
   `jahonline_yhdistetyt.ini` (exe-kansiossa). Kisa näkyy listassa heti ikkunan
   avautuessa, ja uusi kilpailukansio saa API-avaimen ja edellisen siitä
   kansiosta yhdistetyn kisan automaattisesti.
-- **Luo uusi JAHOnline-kisa** näkyy, kun palvelin on vastannut API-avaimella
-  (*Hae kilpailut* tai *Yhdistä* onnistui). Se lähettää `action=luo_kilpailu`
+- **Luo uusi JAHOnline-kisa** on Yhteys-välilehdellä. Se lähettää `action=luo_kilpailu`
   avatun kilpailun nimellä, päivämäärällä ja **luonteella**, ja yhdistää
   heti luotuun kisaan.
 

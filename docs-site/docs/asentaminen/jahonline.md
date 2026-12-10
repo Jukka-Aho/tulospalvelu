@@ -32,7 +32,7 @@ ViestiWin ei saa sisällyttää `cbHk/ApiSaike.h`:ta (3 arg). Viestin säie on `
    - **API-avain:** JAHOnline-käyttäjän `api_token` (Hallinta → käyttäjä)
 5. Paina **Hae kilpailut** ja valitse listasta netissä luotu Pirilä-kilpailu.
    Jos kisaa ei vielä ole netissä, paina **Luo uusi JAHOnline-kisa**
-   (painike näkyy, kun yhteys on luotu). Kisa luodaan avatun kilpailun
+   (Yhteys-välilehdellä, vaatii API-avaimen ja avatun kilpailun). Kisa luodaan avatun kilpailun
    nimellä ja päivämäärällä. Sen luonne tulee Pirilän kilpailulajista
    (suunnistus, hiihto, juoksu, …) ja määrää, mitkä valikot netissä näkyvät:
    esimerkiksi juoksussa ajanottosivut, suunnistuksessa ratatiedot ja

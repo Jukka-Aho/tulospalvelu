@@ -23,7 +23,7 @@ def test_form():
     assert "Testaa" not in dfm
 
     luo = re.search(r"object BtnLuoKilpailu: TButton(.*?)\n      end", dfm, re.S).group(1)
-    assert "Visible = False" in luo
+    assert "Visible = False" not in luo
     assert "OnClick = BtnLuoKilpailuClick" in luo
     assert "object LabelLuonne: TLabel" in dfm
 

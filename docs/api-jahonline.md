@@ -322,8 +322,8 @@ näkyvät, mutta puhelin ei lue USB-lukijaa.
 1. Valikko → **JAHOnline API (synkka)**
 2. Aseta Bridge-URL ja **käyttäjäkohtainen API-avain**
 3. **Hae kilpailut** → valitse listasta netissä luotu Pirilä-kilpailu.
-   Jos kisaa ei vielä ole netissä, **Luo uusi JAHOnline-kisa** (näkyy, kun
-   Hae kilpailut tai Yhdistä on onnistunut) luo sen avatusta kilpailusta.
+   Jos kisaa ei vielä ole netissä, **Luo uusi JAHOnline-kisa** luo sen
+   avatusta kilpailusta (API-avain ja avattu kisa vaaditaan).
 4. **Yhdistä** (vain kun paikallinen kilpailu on auki — käynnistää taustasynkan).
    Yhdistetyt kisat muistetaan (`jahonline_yhdistetyt.ini` exe-kansiossa).
 5. **Lähetä kilpailijat nyt** / **Hae kilpailijat nyt**
