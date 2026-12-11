@@ -143,6 +143,10 @@ ilmoittautunut saa tark./esitys-statuksen leimaustiedoista kuten avoin.
 
 `luo_puuttuvat:true` luo puuttuvat numerot JAHOnlineen (sarja nimellä).
 
+ViestiWinissä seuran ja sarjan nimet käännetään UTF-8/OEM → Unicode samoin kuin
+joukkuenäkymässä (`Seura()`, `Sarjanimi()`). Pelkkä `UnicodeString(char*)`
+lukisi UTF-8-tavut Windows-1252:na, jolloin ä/ö näkyisivät netissä väärin.
+
 Emit-luenta (leimantarkastus / `ESILUENTA`) merkitsee kilpailijan läsnäolevaksi
 ja lähettää yhden kilpailijan `synkkaa`-sanoman heti (`lasna: true`).
 

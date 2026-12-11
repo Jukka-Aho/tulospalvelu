@@ -52,6 +52,34 @@ int ApiPirilaVaiheet(void)
 	return 1;
 }
 
+// Viesti stores seura in char[] as UTF-8 (kilpparam.chars=='8') or OEM.
+// UnicodeString(char*) reads those bytes as Windows-1252, so a/o-umlaut
+// becomes mojibake on JAHOnline. Same conversion as the VCL forms.
+static UnicodeString ApiViestiSeura(kilptietue& kilp)
+{
+	wchar_t st[LSEURA + 1];
+	st[0] = 0;
+	kilp.Seura(st, LSEURA);
+	return UnicodeString(st);
+}
+
+static UnicodeString ApiViestiSarjaNimi(int srj)
+{
+	wchar_t st[LPSARJA + 1];
+	st[0] = 0;
+	if (srj >= 0 && srj < sarjaluku)
+		Sarjat[srj].Sarjanimi(st);
+	return UnicodeString(st);
+}
+
+static UnicodeString ApiViestiMaa(kilptietue& kilp)
+{
+	wchar_t st[8];
+	st[0] = 0;
+	kilp.Maa(st);
+	return UnicodeString(st);
+}
+
 static CRITICAL_SECTION lasnaJonoCS;
 static bool lasnaJonoAlustettu = false;
 static int lasnaJono[256];
@@ -350,9 +378,7 @@ static void ApiLisaaEmitValiajat(kilptietue& kilp, int os, UnicodeString& valia,
 static UnicodeString ApiOsuusObj(kilptietue& kilp, int os)
 {
 	int numero = kilp.KilpNo();
-	UnicodeString sarjaNimi = L"";
-	if (kilp.sarja >= 0 && kilp.sarja < sarjaluku)
-		sarjaNimi = UnicodeString(Sarjat[kilp.sarja].sarjanimi);
+	UnicodeString sarjaNimi = ApiViestiSarjaNimi(kilp.sarja);
 
 	int nva = 0;
 	if (kilp.sarja >= 0 && kilp.sarja < sarjaluku && os >= 0 && os < Sarjat[kilp.sarja].osuusluku)
@@ -398,8 +424,8 @@ static UnicodeString ApiOsuusObj(kilptietue& kilp, int os)
 	arr += L",\"sukunimi\":" + ApiJsonString(suku);
 	arr += L",\"etunimi\":" + ApiJsonString(etu);
 	arr += L",\"nimi\":" + ApiJsonString(UnicodeString(suku) + L" " + UnicodeString(etu));
-	arr += L",\"seura\":" + ApiJsonString(UnicodeString(kilp.seura));
-	arr += L",\"maa\":" + ApiJsonString(UnicodeString(kilp.maa));
+	arr += L",\"seura\":" + ApiJsonString(ApiViestiSeura(kilp));
+	arr += L",\"maa\":" + ApiJsonString(ApiViestiMaa(kilp));
 	arr += L",\"sarja_nimi\":" + ApiJsonString(sarjaNimi);
 	arr += L",\"badge\":" + IntToStr(badge);
 	arr += L",\"badge2\":" + IntToStr(badge2);
@@ -517,7 +543,7 @@ int ApiSovellaKilpailijatJson(const UnicodeString& json, bool korvaaKentat)
 				int srj = -1;
 				if (!sarjaNimi.IsEmpty()) {
 					for (int s = 0; s < sarjaluku; s++) {
-						if (sarjaNimi.CompareIC(UnicodeString(Sarjat[s].sarjanimi)) == 0) {
+						if (sarjaNimi.CompareIC(ApiViestiSarjaNimi(s)) == 0) {
 							srj = s;
 							break;
 						}
@@ -559,7 +585,7 @@ int ApiSovellaKilpailijatJson(const UnicodeString& json, bool korvaaKentat)
 				}
 				if (!sarjaNimi.IsEmpty()) {
 					for (int s = 0; s < sarjaluku; s++) {
-						if (sarjaNimi.CompareIC(UnicodeString(Sarjat[s].sarjanimi)) == 0) {
+						if (sarjaNimi.CompareIC(ApiViestiSarjaNimi(s)) == 0) {
 							if (kilp.sarja != s) {
 								kilp.sarja = s;
 								muuttui = true;
@@ -735,9 +761,7 @@ static void ApiJonotaViesti(int kilpno)
 	int nosa = 1;
 	if (kilp.sarja >= 0 && kilp.sarja < sarjaluku && Sarjat[kilp.sarja].osuusluku > 0)
 		nosa = Sarjat[kilp.sarja].osuusluku;
-	UnicodeString sarjaNimi;
-	if (kilp.sarja >= 0 && kilp.sarja < sarjaluku)
-		sarjaNimi = Sarjat[kilp.sarja].sarjanimi;
+	UnicodeString sarjaNimi = ApiViestiSarjaNimi(kilp.sarja);
 	for (int os = 0; os < nosa; os++) {
 		wchar_t suku[80], etu[80];
 		suku[0] = 0;
@@ -751,7 +775,7 @@ static void ApiJonotaViesti(int kilpno)
 			+ L",\"tyyppi_kisa\":\"viesti\""
 			+ L",\"sukunimi\":" + ApiJsonString(suku)
 			+ L",\"etunimi\":" + ApiJsonString(etu)
-			+ L",\"seura\":" + ApiJsonString(kilp.seura)
+			+ L",\"seura\":" + ApiJsonString(ApiViestiSeura(kilp))
 			+ L",\"sarja_nimi\":" + ApiJsonString(sarjaNimi)
 			+ L",\"badge\":" + IntToStr(badge)
 			+ L",\"keskhyl\":" + ApiJsonString(UnicodeString(kilp.wTark(os)))
@@ -1098,7 +1122,7 @@ static void ApiSovellaTapahtumaJson(const UnicodeString& o)
 			}
 			if (!sarjaNimi.IsEmpty()) {
 				for (int s = 0; s < sarjaluku; s++) {
-					if (sarjaNimi.CompareIC(UnicodeString(Sarjat[s].sarjanimi)) == 0 && kilp.sarja != s) {
+					if (sarjaNimi.CompareIC(ApiViestiSarjaNimi(s)) == 0 && kilp.sarja != s) {
 						kilp.sarja = s;
 						muuttui = true;
 						break;

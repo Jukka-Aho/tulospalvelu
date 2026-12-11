@@ -48,6 +48,10 @@ def test_headers():
     assert "void ApiPaivitaOsanottajaNakyma(void);" in vi_saike
     assert "void ApiPaivitaOsanottajaNakyma(void)" in vi_cpp
     assert "FormJoukkueet" in vi_cpp
+    assert "ApiViestiSeura" in vi_cpp
+    assert "kilp.Seura(st, LSEURA)" in vi_cpp
+    assert "ApiJsonString(UnicodeString(kilp.seura))" not in vi_cpp
+    assert "ApiJsonString(kilp.seura)" not in vi_cpp
     assert "ApiIlmoitaTapahtuma(kilpno, osuus, piste, aikaSec)" in vi
     assert "ApiIlmoitaTapahtuma(kilpno, piste, aikaSec)" in hk
     assert "ekaMaaliRatkaisee" in read(os.path.join(ROOT, "TPsource", "V52", "Juk", "VDef.h"))
